@@ -1,0 +1,25 @@
+artifacts_root: artifacts
+
+data_ingestion:
+  root_dir: artifacts/data_ingestion/
+  source_URL: https://download.microsoft.com/download/3/E/1/3E1C3F21-ECDB-4869-8368-6DEBA77B919F/kagglecatsanddogs_5340.zip
+  local_data_path: artifacts/data_ingestion/raw_data/
+  unzip_data_path: artifacts/data_ingestion/extracted_data/
+
+prepare_base_model:
+  root_dir: artifacts/prepare_base_model/
+  base_model_path: artifacts/prepare_base_model/base_model.h5
+  updated_model_path: artifacts/prepare_base_model/updated_base_model.h5
+
+trainer:
+  root_dir: artifacts/trainer/
+  model_path: artifacts/trainer/trained_model/model.h5
+  updated_model_path: artifacts/prepare_base_model/updated_base_model.h5
+  train_path: artifacts/data_ingestion/extracted_data/PetImages/
+
+evaluation:
+  root_dir: artifacts/evaluation/
+  model_path: artifacts/trainer/trained_model/model.h5
+  train_path: artifacts/data_ingestion/extracted_data/PetImages/
+  score_path: artifacts/evaluation/evaluation_result/score.json
+

@@ -1,0 +1,23 @@
+stages:
+  data_ingestion:
+    cmd: uv run src/imageclassification_cnn/pipeline/training_pipeline.py data_ingestion
+
+    deps:
+      - src/imageclassification_cnn/pipeline/stage_01_data_ingestion.py
+      - src/imageclassification_cnn/components/data_ingestion.py
+      - config
+
+    outs:
+      - artifacts/data_ingestion/raw_data/
+      - artifacts/data_ingestion/extracted_data/
+
+  prepare_base_model:
+    cmd: uv run src/imageclassification_cnn/pipeline/training_pipeline.py prepare_base_model
+
+    deps:
+      - src/imageclassification_cnn/pipeline/stage_02_prepare_base_model.py
+      - src/imageclassification_cnn/components/prepare_base_model.py
+      - config
+
+    outs:
+      - artifacts/prepare_base_model/

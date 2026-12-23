@@ -1,0 +1,8 @@
+include_top: False
+weights: imagenet
+image_size: [224,224,3]
+freeze_all: True
+freeze_till: None
+learning_rate: 0.002
+classes: 2
+

@@ -1,0 +1,53 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: uv run src/imageclassification_cnn/pipeline/training_pipeline.py 
+      data_ingestion
+    deps:
+    - path: config
+      hash: md5
+      md5: 878467a5c36c0d6232d40bc18fb13544.dir
+      size: 1112
+      nfiles: 2
+    - path: src/imageclassification_cnn/components/data_ingestion.py
+      hash: md5
+      md5: 0fcbf3ad533bbea50ae43c90731403ab
+      size: 3617
+    - path: src/imageclassification_cnn/pipeline/stage_01_data_ingestion.py
+      hash: md5
+      md5: b8e299aee1f4c8eaffbd36d9fa81d37b
+      size: 523
+    outs:
+    - path: artifacts/data_ingestion/extracted_data/
+      hash: md5
+      md5: 919d85c48c2d7a01dc12d8074a8d35a4.dir
+      size: 866215720
+      nfiles: 25004
+    - path: artifacts/data_ingestion/raw_data/
+      hash: md5
+      md5: 536236065c0a7c4d249ba4ab339fb68f.dir
+      size: 824887076
+      nfiles: 1
+  prepare_base_model:
+    cmd: uv run src/imageclassification_cnn/pipeline/training_pipeline.py 
+      prepare_base_model
+    deps:
+    - path: config
+      hash: md5
+      md5: 878467a5c36c0d6232d40bc18fb13544.dir
+      size: 1112
+      nfiles: 2
+    - path: src/imageclassification_cnn/components/prepare_base_model.py
+      hash: md5
+      md5: c2ed57ddd089bce0f62bfd0606ff7566
+      size: 3908
+    - path: src/imageclassification_cnn/pipeline/stage_02_prepare_base_model.py
+      hash: md5
+      md5: 099cf1bb3ce63b8fdbfb694dc92deba4
+      size: 557
+    outs:
+    - path: artifacts/prepare_base_model/
+      hash: md5
+      md5: af0dcb203d18cf8d25496b64fbadd696.dir
+      size: 190677320
+      nfiles: 2

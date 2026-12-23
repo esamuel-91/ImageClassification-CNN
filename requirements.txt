@@ -1,0 +1,16 @@
+Flask
+Flask-Cors
+numpy
+seaborn
+matplotlib
+python-box
+ensure
+from_root
+tensorflow == 2.18.0
+tensorflow-metal == 1.2.0
+boto3
+botocore
+dvc
+mlflow
+opencv-python
+joblib
